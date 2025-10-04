@@ -1,0 +1,13 @@
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="200" fill="#f0f0f0" rx="10"/>
+        <rect x="20" y="40" width="260" height="120" fill="#333333" rx="5"/>
+        <rect x="30" y="50" width="240" height="70" fill="#1a1a1a"/>
+        <rect x="40" y="60" width="220" height="50" fill="#000000"/>
+        <rect x="40" y="115" width="220" height="15" fill="#666666" rx="2"/>
+        <circle cx="60" cy="125" r="2" fill="#ff0000"/>
+        <circle cx="80" cy="125" r="2" fill="#00ff00"/>
+        <circle cx="100" cy="125" r="2" fill="#0000ff"/>
+        <rect x="110" y="130" width="80" height="30" fill="#333333" rx="2"/>
+        <circle cx="130" cy="145" r="3" fill="#4080ff"/>
+        <text x="150" y="150" font-family="Arial" font-size="12" fill="white">MacBook Air</text>
+    </svg>

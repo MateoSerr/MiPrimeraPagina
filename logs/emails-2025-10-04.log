@@ -1,0 +1,976 @@
+[2025-10-04 11:50:52] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-6340
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-6340 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000001</div>
+                        <div class="amount">Monto: $799.99</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000001</li>
+                            <li>💰 Entrega la cantidad exacta: $799.99</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 11:50:52] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-6340
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-6340</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-6340</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> lauro de uranga 1954, guadalajara, jalisco 44300</p>
+                    <p><strong>Total:</strong> $799.99</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 03:50:52</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000001</p>
+                    <p><strong>Monto:</strong> $799.99</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-6340" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 11:54:45] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-6509
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-6509 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000003</div>
+                        <div class="amount">Monto: $2,799.97</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000003</li>
+                            <li>💰 Entrega la cantidad exacta: $2,799.97</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 11:54:45] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-6509
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-6509</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-6509</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> lauro de uranga 1954, guadalajara, jalisco 44300</p>
+                    <p><strong>Total:</strong> $2,799.97</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 03:54:45</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000003</p>
+                    <p><strong>Monto:</strong> $2,799.97</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-6509" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 11:57:54] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-5923
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-5923 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000004</div>
+                        <div class="amount">Monto: $999.99</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000004</li>
+                            <li>💰 Entrega la cantidad exacta: $999.99</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 11:57:54] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-5923
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-5923</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-5923</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> lauro de uranga 1954, guadalajara, jalisco 44300</p>
+                    <p><strong>Total:</strong> $999.99</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 03:57:54</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000004</p>
+                    <p><strong>Monto:</strong> $999.99</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-5923" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 12:00:38] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-4104
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-4104 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000005</div>
+                        <div class="amount">Monto: $999.99</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000005</li>
+                            <li>💰 Entrega la cantidad exacta: $999.99</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 12:00:38] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-4104
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-4104</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-4104</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> lauro de uranga 1954, guadalajara, jalisco 44300</p>
+                    <p><strong>Total:</strong> $999.99</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 04:00:38</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000005</p>
+                    <p><strong>Monto:</strong> $999.99</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-4104" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 13:14:10] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-5012
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-5012 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000006</div>
+                        <div class="amount">Monto: $1,199.99</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000006</li>
+                            <li>💰 Entrega la cantidad exacta: $1,199.99</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 13:14:10] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-5012
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-5012</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-5012</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> av independencia 200, guadalajara, jalisco 44300</p>
+                    <p><strong>Total:</strong> $1,199.99</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 05:14:10</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000006</p>
+                    <p><strong>Monto:</strong> $1,199.99</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-5012" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 13:57:42] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-5067
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-5067 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000010</div>
+                        <div class="amount">Monto: $2,999.97</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000010</li>
+                            <li>💰 Entrega la cantidad exacta: $2,999.97</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 13:57:42] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-5067
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-5067</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-5067</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> lauro de uranga 1954, guadalajara, jalisco 44300</p>
+                    <p><strong>Total:</strong> $2,999.97</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 05:57:42</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000010</p>
+                    <p><strong>Monto:</strong> $2,999.97</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-5067" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 14:08:05] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-4590
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-4590 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000011</div>
+                        <div class="amount">Monto: $1,199.99</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000011</li>
+                            <li>💰 Entrega la cantidad exacta: $1,199.99</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 14:08:05] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-4590
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-4590</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-4590</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> independecia 1212, guadalajara, jalisco 42122</p>
+                    <p><strong>Total:</strong> $1,199.99</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 06:08:05</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000011</p>
+                    <p><strong>Monto:</strong> $1,199.99</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-4590" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 19:17:02] TO: mateoserrano9@gmail.com
+SUBJECT: Confirmación de Pago OXXO - Pedido #ORD-20251004-9330
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Confirmación de Pago OXXO</title>
+            <style>
+                .email-container { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 30px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .content { padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; }
+                .reference-box { background: #fff; border: 3px dashed #ff6b35; padding: 20px; text-align: center; margin: 20px 0; border-radius: 10px; }
+                .reference-number { font-size: 24px; font-weight: bold; color: #ff6b35; font-family: monospace; }
+                .amount { font-size: 20px; color: #28a745; font-weight: bold; }
+                .instructions { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+                .instructions ul { list-style: none; padding: 0; }
+                .instructions li { padding: 10px 0; border-bottom: 1px solid #eee; }
+                .instructions li:nth-child(even) { background: #f8f9fa; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+                .footer { text-align: center; color: #666; margin-top: 30px; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>¡Confirma tu Pago en OXXO!</h1>
+                    <p>Tu pedido #ORD-20251004-9330 está listo para pagarse</p>
+                </div>
+                
+                <div class="content">
+                    <h2>Hola mateo serrano,</h2>
+                    <p>Gracias por tu compra. Tu pedido ha sido registrado exitosamente y está listo para el pago.</p>
+                    
+                    <div class="reference-box">
+                        <h3>Tu Referencia de Pago:</h3>
+                        <div class="reference-number">OXXO-2025-000013</div>
+                        <div class="amount">Monto: $2,799.97</div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h3>📋 Instrucciones para Pagar:</h3>
+                        <ul>
+                            <li>📍 Acerca a tu tienda OXXO más cercana</li>
+                            <li>💳 Solicita realizar un pago</li>
+                            <li>🔖 Proporciona esta referencia: OXXO-2025-000013</li>
+                            <li>💰 Entrega la cantidad exacta: $2,799.97</li>
+                            <li>📄 Conserva tu ticket/comprobante</li>
+                            <li>⏰ Tu pedido será procesado en 24-48 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>⚠️ Importante:</strong> Conserva tu comprobante de pago como comprobante.</p>
+                    <p><strong>⏰ Tiempo límite:</strong> Tienes 48 horas para realizar el pago.</p>
+                </div>
+                
+                <div class="footer">
+                    <p>Si tienes preguntas, contáctanos: soporte@mitiendaonline.com | (55) 1234-5678</p>
+                    <p>Mi Tienda Online - © 2023</p>
+                </div>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------
+[2025-10-04 19:17:02] TO: admin@mitiendaonline.com
+SUBJECT: NUEVO PAGO OXXO - Pedido #ORD-20251004-9330
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Nuevo Pago OXXO - Pedido #ORD-20251004-9330</title>
+            <style>
+                .email-container { font-family: Arial, sans Sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #dc3545, #fd7e14); color: white; padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+                .order-details { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                .oxxo-info { background: #fff3cd; padding: 20px; border: 2px solid #ffc107; border-radius: 10px; }
+                .action-required { background: #d1ecf1; border: 2px solid #17a2b8; padding: 15px; border-radius: 10px; margin: 15px 0; }
+            </style>
+        </head>
+        <body>
+            <div class="email-container">
+                <div class="header">
+                    <h1>🔔 NUEVO PAGO OXXO REGISTRADO</h1>
+                    <p>Se requiere verificación manual del pago</p>
+                </div>
+                
+                <div class="order-details">
+                    <h2>📋 Detalles del Pedido:</h2>
+                    <p><strong>Número de Pedido:</strong> #ORD-20251004-9330</p>
+                    <p><strong>Cliente:</strong> mateo serrano</p>
+                    <p><strong>Email:</strong> mateoserrano9@gmail.com</p>
+                    <p><strong>Teléfono:</strong> 3323757457</p>
+                    <p><strong>Dirección:</strong> lauro de uranga 1954, guadalajara, jalisco 44300</p>
+                    <p><strong>Total:</strong> $2,799.97</p>
+                    <p><strong>Fecha:</strong> 04/10/2025 11:17:02</p>
+                </div>
+                
+                <div class="oxxo-info">
+                    <h3>🏪 Información de Pago OXXO:</h3>
+                    <p><strong>Referencia:</strong> OXXO-2025-000013</p>
+                    <p><strong>Monto:</strong> $2,799.97</p>
+                    <p><strong>Estado:</strong> Pendiente de verificación</p>
+                </div>
+                
+                <div class="action-required">
+                    <h3>⚡ ACCIÓN REQUERIDA:</h3>
+                    <p>El cliente realizará el pago en OXXO y necesita verificar el comprobante para procesar la orden.</p>
+                    <p><strong>Procesamiento:</strong></p>
+                    <ul>
+                        <li>⏳ Esperar el pago del cliente en 48 horas</li>
+                        <li>💳 Verificar el comprobante cuando el cliente lo envíe</li>
+                        <li>✅ Cambiar estado a "pagado" cuando sea verificado</li>
+                        <li>📦 Proceder con el envío del pedido</li>
+                    </ul>
+                </div>
+                
+                <p><a href="http://localhost/TiendaEnLinea-main/admin/orders.php?order=ORD-20251004-9330" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 25px; display: inline-block;">Ver Pedido en Admin</a></p>
+            </div>
+        </body>
+        </html>
+--------------------------------------------------------------------------------

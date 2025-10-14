@@ -1,8 +1,0 @@
-<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="#f8f9fa"/>
-  <path d="M80 80 L120 60 L180 60 L220 80 L220 200 L180 220 L120 220 L80 200 Z" fill="#ffffff" stroke="#333" stroke-width="2"/>
-  <rect x="100" y="100" width="100" height="80" fill="#e3f2fd"/>
-  <text x="150" y="150" font-family="Arial, sans-serif" font-size="12" fill="#333" text-anchor="middle" dy=".3em">Camiseta Básica</text>
-  <circle cx="120" y="70" r="3" fill="#333"/>
-  <circle cx="180" y="70" r="3" fill="#333"/>
-</svg>

@@ -1,25 +1,17 @@
 <?php
-session_start();
-
-// IMPORTANTE: NO verificar sesión activa aquí
-// Solo procesar nuevos logins y crear sesiones frescas
+require_once '../config/database.php';
+require_once '../config/session-manager.php';
 
 $error = '';
-$defaultEmail = 'admin@mitienda.com';
-$defaultPassword = '123456';
+$defaultEmail = '';
+$defaultPassword = '';
 $defaultUserType = 'admin';
 
-// PROCESAR LOGIN SIN VERIFICAR SESIONES ACTIVAS
+// PROCESAR LOGIN
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $userType = $_POST['user_type'] ?? 'admin';
-    
-    // Debug para seguir el problema
-    echo "<script>console.log('🔍 DATOS RECIBIDOS:');</script>";
-    echo "<script>console.log('- user_type:', '$userType');</script>";
-    echo "<script>console.log('- email:', '$email');</script>";
-    echo "<script>console.log('- password:', '$password');</script>";
     
     if (empty($email) || empty($password)) {
         $error = 'Todos los campos son obligatorios';
@@ -27,115 +19,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $defaultPassword = $password;
         $defaultUserType = $userType;
     } else {
-        // Limpiar sesión anterior completamente
-        $_SESSION = array();
-        
-        switch ($userType) {
-            case 'admin':
-                if ($email === 'admin@mitienda.com' && $password === '123456') {
-                    // Crear sesión admin completa
-                    $_SESSION['user_id'] = 1;
-                    $_SESSION['email'] = $email;
-                    $_SESSION['role'] = 'admin';
-                    $_SESSION['user_role'] = 'admin';
-                    $_SESSION['admin_logged_in'] = true;
-                    $_SESSION['admin_email'] = $email;
-                    $_SESSION['first_name'] = 'Administrador';
-                    $_SESSION['last_name'] = 'Sistema';
-                    $_SESSION['user_name'] = 'Administrador Sistema';
-                    $_SESSION['username'] = 'admin';
-                    $_SESSION['user_email'] = $email;
-                    $_SESSION['user_status'] = 'active';
+        try {
+            $db = Database::getInstance();
+            $connection = $db->getConnection();
+            
+            // Buscar usuario en la base de datos
+            $stmt = $connection->prepare("
+                SELECT * FROM usuarios 
+                WHERE email = ? AND activo = 1
+            ");
+            $stmt->execute([$email]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+            
+            if ($user && password_verify($password, $user['password_hash'])) {
+                // Verificar que el rol coincide
+                if ($user['role'] === $userType) {
+                    // Crear sesión usando el nuevo sistema
+                    SessionManager::createUserSession($user);
                     
-                    echo "<script>console.log('✅ ADMIN LOGIN EXITOSO - Redirigiendo a admin');</script>";
-                    header('Location: ../admin/dashboard.php');
-                    exit;
+                    // Redirigir según el rol
+                    SessionManager::redirectByRole();
                 } else {
-                    $error = 'Credenciales de admin incorrectas';
-                    $defaultEmail = $email;
-                    $defaultPassword = $password;
-                    $defaultUserType = 'admin';
+                    $error = 'El tipo de usuario no coincide con el rol del usuario';
                 }
-                break;
-                
-            case 'employee':
-                if ($email === 'empreado@mitienda.com' && $password === '123456') {
-                    // Crear sesión employee completa
-                    $_SESSION['user_id'] = 2;
-                    $_SESSION['email'] = $email;
-                    $_SESSION['role'] = 'employee';
-                    $_SESSION['user_role'] = 'employee';
-                    $_SESSION['first_name'] = 'Empleado';
-                    $_SESSION['last_name'] = 'Sistema';
-                    $_SESSION['user_name'] = 'Empleado Sistema';
-                    $_SESSION['user_email'] = $email;
-                    $_SESSION['user_status'] = 'active';
-                    
-                    echo "<script>console.log('✅ EMPLOYEE LOGIN EXITOSO - Redirigiendo a employee');</script>";
-                    header('Location: ../employee/dashboard-working.php');
-                    exit;
-                } else {
-                    $error = 'Credenciales de empleado incorrectas';
-                    $defaultEmail = $email;
-                    $defaultPassword = $password;
-                    $defaultUserType = 'employee';
-                }
-                break;
-                
-            case 'customer':
-                if ($email === 'juan@cliente.com' && $password === '123456') {
-                    // Crear sesión customer completa
-                    $_SESSION['user_id'] = 100;
-                    $_SESSION['email'] = $email;
-                    $_SESSION['role'] = 'customer';
-                    $_SESSION['user_role'] = 'customer';
-                    $_SESSION['first_name'] = 'Juan';
-                    $_SESSION['last_name'] = 'Pérez';
-                    $_SESSION['user_name'] = 'Juan Pérez';
-                    $_SESSION['user_email'] = $email;
-                    $_SESSION['user_status'] = 'active';
-                    $_SESSION['customer_logged_in'] = true;
-                    
-                    echo "<script>console.log('✅ CUSTOMER LOGIN EXITOSO - Redirigiendo a index');</script>";
-                    header('Location: ../index.php');
-                    exit;
-                } elseif ($email === 'maria@cliente.com' && $password === '123456') {
-                    $_SESSION['user_id'] = 101;
-                    $_SESSION['email'] = $email;
-                    $_SESSION['role'] = 'customer';
-                    $_SESSION['user_role'] = 'customer';
-                    $_SESSION['first_name'] = 'María';
-                    $_SESSION['last_name'] = 'González';
-                    $_SESSION['user_name'] = 'María González';
-                    $_SESSION['user_email'] = $email;
-                    $_SESSION['user_status'] = 'active';
-                    $_SESSION['customer_logged_in'] = true;
-                    
-                    echo "<script>console.log('✅ CUSTOMER LOGIN EXITOSO - Redirigiendo a index');</script>";
-                    header('Location: ../index.php');
-                    exit;
-                } elseif ($email === 'carlos@cliente.com' && $password === '123456') {
-                    $_SESSION['user_id'] = 102;
-                    $_SESSION['email'] = $email;
-                    $_SESSION['role'] = 'customer';
-                    $_SESSION['user_role'] = 'customer';
-                    $_SESSION['first_name'] = 'Carlos';
-                    $_SESSION['last_name'] = 'Rodríguez';
-                    $_SESSION['user_name'] = 'Carlos Rodríguez';
-                    $_SESSION['user_email'] = $email;
-                    $_SESSION['user_status'] = 'active';
-                    $_SESSION['customer_logged_in'] = true;
-                    
-                    echo "<script>console.log('✅ CUSTOMER LOGIN EXITOSO - Redirigiendo a index');</script>";
-                    header('Location: ../index.php');
-                    exit;
-                } else {
-                    $error = 'Credenciales de cliente incorrectas';
-                    $defaultEmail = $email;
-                    $defaultPassword = $password;
-                    $defaultUserType = 'customer';
-                }
-                break;
+            } else {
+                $error = 'Credenciales incorrectas';
+            }
+            
+            $defaultEmail = $email;
+            $defaultPassword = $password;
+            $defaultUserType = $userType;
+            
+        } catch (PDOException $e) {
+            $error = 'Error de conexión: ' . $e->getMessage();
         }
     }
 }
@@ -145,284 +61,304 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔑 Login DEFINITIVO - Mi Tienda Online</title>
+    <title>🔐 Login - Impresión 3D GDL</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            margin: 0;
-            padding: 0;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 2rem;
         }
+        
         .login-container {
             background: white;
             border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
             padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
             width: 100%;
             max-width: 500px;
-            margin: 1rem;
         }
+        
         .login-header {
             text-align: center;
             margin-bottom: 2rem;
         }
+        
         .login-header h1 {
-            color: #333;
+            color: #667eea;
             font-size: 2.5rem;
-            margin: 0 0 0.5rem 0;
+            margin-bottom: 0.5rem;
         }
+        
         .login-header p {
             color: #666;
-            margin: 0;
             font-size: 1.1rem;
         }
         
-        /* TABS VISUALES */
-        .tab-buttons {
+        .role-tabs {
             display: flex;
             margin-bottom: 2rem;
             border-radius: 10px;
             overflow: hidden;
-            background: #f8f9fa;
-            border: 2px solid #e9ecef;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 1rem;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: #6c757d;
-        }
-        .tab-btn.active {
-            background: #667eea;
-            color: white;
-            transform: scale(1.05);
-        }
-        .tab-btn:hover:not(.active) {
-            background: #e9ecef;
-            color: #495057;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
-        /* FORMULARIO VISIBLE CON VALORES */
+        .role-tab {
+            flex: 1;
+            padding: 1rem;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .role-tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .role-tab:hover {
+            background: #5a6fd8;
+            color: white;
+        }
+        
         .form-group {
             margin-bottom: 1.5rem;
         }
+        
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
             color: #333;
-            font-weight: 600;
-            font-size: 1.1rem;
+            font-weight: 500;
         }
+        
         .form-group input {
             width: 100%;
             padding: 1rem;
             border: 2px solid #e9ecef;
             border-radius: 10px;
             font-size: 1rem;
-            transition: all 0.3s ease;
-            box-sizing: border-box;
+            transition: border-color 0.3s;
         }
+        
         .form-group input:focus {
             outline: none;
             border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
         
         .login-btn {
             width: 100%;
-            padding: 1.2rem;
+            padding: 1rem;
             background: #667eea;
             color: white;
             border: none;
             border-radius: 10px;
-            font-size: 1.2rem;
-            font-weight: 700;
+            font-size: 1.1rem;
+            font-weight: bold;
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
+            transition: all 0.3s;
         }
+        
         .login-btn:hover {
             background: #5a6fd8;
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
         }
         
-        .error-message {
+        .error {
             background: #f8d7da;
             color: #721c24;
             padding: 1rem;
             border-radius: 10px;
             margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 500;
+            text-align: center;
         }
         
-        /* INFORMACIÓN DE CREDENCIALES */
         .credentials-info {
             background: #e3f2fd;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            border-left: 4px solid #1976d2;
-        }
-        .credentials-info h4 {
-            margin: 0 0 0.5rem 0;
             color: #1976d2;
-            font-size: 1.1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
         }
-        .credentials-info p {
-            margin: 0.25rem 0;
-            font-family: monospace;
-            color: #666;
+        
+        .credentials-info h4 {
+            margin-bottom: 0.5rem;
             font-size: 1rem;
         }
         
-        /* INDICADOR VISUAL */
-        .user-type-indicator {
-            background: #fff3cd;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
+        .credentials-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .credentials-list li {
+            margin-bottom: 0.3rem;
+            font-family: monospace;
+        }
+        
+        .register-link {
             text-align: center;
-            font-weight: 600;
-            color: #856404;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .register-link p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        
+        .register-link a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .register-link a:hover {
+            color: #ffed4e;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .role-tabs {
+                flex-direction: column;
+            }
+            
+            .role-tab {
+                border-radius: 0;
+            }
+            
+            .role-tab:first-child {
+                border-radius: 10px 10px 0 0;
+            }
+            
+            .role-tab:last-child {
+                border-radius: 0 0 10px 10px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="login-container">
         <div class="login-header">
-            <h1><i class="fas fa-lock"></i> Login DEFINITIVO</h1>
-            <p>🎯 SIN verificación de sesiones activas - Login limpio</p>
-        </div>
-        
-        <!-- TABS VISIBLES -->
-        <div class="tab-buttons">
-            <button class="tab-btn active" onclick="selectUser('admin')" data-type="admin">
-                <i class="fas fa-crown"></i> Admin
-            </button>
-            <button class="tab-btn" onclick="selectUser('employee')" data-type="employee">
-                <i class="fas fa-user-tie"></i> Empleado
-            </button>
-            <button class="tab-btn" onclick="selectUser('customer')" data-type="customer">
-                <i class="fas fa-shopping-cart"></i> Cliente
-            </button>
-        </div>
-        
-        <!-- INDICADOR VISUAL -->
-        <div id="user-type-indicator" class="user-type-indicator">
-            👑 SISTEMA DE LOGIN SIN VERIFICACIÓN PREVIA
-        </div>
-        
-        <!-- INFORMACIÓN DE CREDENCIALES -->
-        <div id="credentials-info" class="credentials-info">
-            <h4><i class="fas fa-key"></i> Credenciales por tipo:</h4>
-            <p id="credentials-text">admin@mitienda.com / 123456</p>
-            <p style="margin-top: 1rem; font-size: 0.9rem; color: #999;">
-                • <strong>Admin:</strong> admin@mitienda.com / 123456<br>
-                • <strong>Empleado:</strong> empreado@mitienda.com / 123456<br>
-                • <strong>Cliente:</strong> juan@cliente.com / 123456
-            </p>
+            <h1><i class="fas fa-lock"></i> Login</h1>
+            <p>Accede a tu cuenta - Impresión 3D GDL</p>
         </div>
         
         <?php if ($error): ?>
-            <div class="error-message">
-                <i class="fas fa-exclamation-triangle"></i>
-                <strong>Error:</strong> <?php echo htmlspecialchars($error); ?>
+            <div class="error">
+                <i class="fas fa-exclamation-triangle"></i> <?php echo $error; ?>
             </div>
         <?php endif; ?>
         
-        <!-- FORMULARIO CON VALORES MANTENIDOS -->
-        <form method="POST" id="login-form">
-            <input type="hidden" name="user_type" id="user_type_hidden" value="<?php echo htmlspecialchars($defaultUserType); ?>">
+        <form method="POST">
+            <!-- Role Selection -->
+            <div class="role-tabs">
+                <button type="button" class="role-tab <?php echo $defaultUserType === 'admin' ? 'active' : ''; ?>" data-role="admin">
+                    <i class="fas fa-crown"></i> Admin
+                </button>
+                <button type="button" class="role-tab <?php echo $defaultUserType === 'impresor' ? 'active' : ''; ?>" data-role="impresor">
+                    <i class="fas fa-print"></i> Impresor
+                </button>
+                <button type="button" class="role-tab <?php echo $defaultUserType === 'repartidor' ? 'active' : ''; ?>" data-role="repartidor">
+                    <i class="fas fa-truck"></i> Repartidor
+                </button>
+                <button type="button" class="role-tab <?php echo $defaultUserType === 'cliente' ? 'active' : ''; ?>" data-role="cliente">
+                    <i class="fas fa-user"></i> Cliente
+                </button>
+            </div>
             
+            <input type="hidden" name="user_type" id="user_type" value="<?php echo $defaultUserType; ?>">
+            
+            <!-- Email -->
             <div class="form-group">
-                <label for="email"><i class="fas fa-envelope"></i> 📧 Email:</label>
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
                 <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($defaultEmail); ?>" required>
             </div>
             
+            <!-- Password -->
             <div class="form-group">
-                <label for="password"><i class="fas fa-lock"></i> 🔒 Password:</label>
+                <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
                 <input type="password" id="password" name="password" value="<?php echo htmlspecialchars($defaultPassword); ?>" required>
             </div>
             
+            <!-- Login Button -->
             <button type="submit" class="login-btn">
-                <i class="fas fa-sign-in-alt"></i> 🚀 INICIAR SESIÓN
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
             </button>
         </form>
         
-        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #dee2e6;">
-            <a href="../index.php" style="color: #667eea; text-decoration: none; font-weight: 500;">
-                <i class="fas fa-home"></i> Volver al Inicio
-            </a>
+        <!-- User Info -->
+        <div class="credentials-info">
+            <h4><i class="fas fa-users"></i> Usuarios Disponibles:</h4>
+            <ul class="credentials-list">
+                <li><strong>Admin:</strong> admin@impresion3dgdl.com</li>
+                <li><strong>Impresor:</strong> impresor@impresion3dgdl.com</li>
+                <li><strong>Repartidor:</strong> repartidor@impresion3dgdl.com</li>
+                <li><strong>Cliente:</strong> cliente@impresion3dgdl.com</li>
+            </ul>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                <i class="fas fa-info-circle"></i> Ingresa tu email y contraseña reales para acceder
+            </p>
+        </div>
+        
+        <div class="register-link">
+            <p>¿No tienes cuenta? <a href="register.php"><i class="fas fa-user-plus"></i> Crear Cuenta</a></p>
+        </div>
+        
+        <div class="back-link">
+            <a href="../index.php"><i class="fas fa-home"></i> Volver al Sitio</a>
         </div>
     </div>
     
     <script>
-        function selectUser(type) {
-            console.log('🔧 Cambiando tipo a:', type);
-            
-            // Remover active de todos los botones
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
+        // Role tab functionality
+        document.querySelectorAll('.role-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Update hidden input
+                document.getElementById('user_type').value = this.dataset.role;
+                
+                // Clear fields when switching roles
+                const emailField = document.getElementById('email');
+                const passwordField = document.getElementById('password');
+                emailField.value = '';
+                passwordField.value = '';
             });
-            
-            // Agregar active al botón clickeado
-            const clickedBtn = event.target;
-            clickedBtn.classList.add('active');
-            
-            const emailInput = document.getElementById('email');
-            const passwordInput = document.getElementById('password');
-            const userTypeInput = document.getElementById('user_type_hidden');
-            const credentialsText = document.getElementById('credentials-text');
-            const indicator = document.getElementById('user-type-indicator');
-            
-            if (type === 'admin') {
-                emailInput.value = 'admin@mitienda.com';
-                passwordInput.value = '123456';
-                userTypeInput.value = 'admin';
-                credentialsText.textContent = 'admin@mitienda.com / 123456';
-                indicator.textContent = '👑 ADMINISTRADOR SELECCIONADO';
-                indicator.style.background = '#fff3cd';
-            } else if (type === 'employee') {
-                emailInput.value = 'empreado@mitienda.com';
-                passwordInput.value = '123456';
-                userTypeInput.value = 'employee';
-                credentialsText.textContent = 'empreado@mitienda.com / 123456';
-                indicator.textContent = '👷 EMPLEADO SELECCIONADO';
-                indicator.style.background = '#d1ecf1';
-            } else if (type === 'customer') {
-                emailInput.value = 'juan@cliente.com';
-                passwordInput.value = '123456';
-                userTypeInput.value = 'customer';
-                credentialsText.textContent = 'juan@cliente.com / 123456';
-                indicator.textContent = '🛒 CLIENTE SELECCIONADO';
-                indicator.style.background = '#d4edda';
-            }
-            
-            console.log('✅ Tipo actualizado:', userTypeInput.value);
-            console.log('✅ Email actualizado:', emailInput.value);
-        }
-        
-        
-        // Al cargar mostrar debug
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('🚀 LOGIN DEFINITIVO CARGADO - SIN verificación de sesiones activas');
-            console.log('📧 Email inicial:', document.getElementById('email').value);
-            console.log('🔒 Password inicial:', document.getElementById('password').value);
-            console.log('👤 User Type inicial:', document.getElementById('user_type_hidden').value);
         });
     </script>
 </body>

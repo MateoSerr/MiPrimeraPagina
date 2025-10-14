@@ -252,7 +252,7 @@ $activeCustomers = $stmt->fetch();
                 <i class="fas fa-list"></i> Lista de Clientes
             </h2>
             
-            <div class="customers-table">
+            <div class="customers-table">S
                 <?php if (empty($customers)): ?>
                     <div class="no-customers">
                         <i class="fas fa-user-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>

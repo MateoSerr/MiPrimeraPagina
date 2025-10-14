@@ -4,16 +4,16 @@
  */
 
 // Configuración de la base de datos
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'tienda_online');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_HOST', '66.225.201.137');
+define('DB_NAME', 'qwsuvdzd_impresion3dGDL');
+define('DB_USER', 'qwsuvdzd_impresion3dGDL');
+define('DB_PASS', 'G4dalaja02554*');
 define('DB_CHARSET', 'utf8mb4');
 
 // Configuración de la aplicación
 define('SITE_URL', 'http://localhost/TiendaEnLinea-main');
-define('SITE_NAME', 'Mi Tienda Online');
-define('ADMIN_EMAIL', 'admin@mitienda.com');
+define('SITE_NAME', 'Impresión 3D GDL');
+define('ADMIN_EMAIL', 'admin@impresion3dgdl.com');
 
 // La configuración de sesiones se maneja en config/session.php
 

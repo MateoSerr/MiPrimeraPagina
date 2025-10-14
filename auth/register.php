@@ -1,377 +1,400 @@
 <?php
-require_once '../config/session.php';
-require_once '../includes/functions.php';
-require_once '../includes/user-management.php';
+require_once '../config/database.php';
+session_start();
 
-// Si ya está logueado, redirigir
-if (UserManager::checkAuthentication()) {
-    header('Location: ../index.php');
+// Si ya está logueado, redirigir según su rol
+if (isset($_SESSION['user_id'])) {
+    $role = $_SESSION['role'];
+    switch ($role) {
+        case 'admin':
+            header('Location: ../admin/dashboard.php');
+            break;
+        case 'impresor':
+            header('Location: ../impresor/dashboard.php');
+            break;
+        case 'repartidor':
+            header('Location: ../repartidor/dashboard.php');
+            break;
+        case 'cliente':
+            header('Location: ../cliente/dashboard.php');
+            break;
+        default:
+            header('Location: ../index.php');
+    }
     exit;
 }
 
-$error = '';
-$success = '';
+$error_message = '';
+$success_message = '';
 
-// Procesar registro
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!verifyCSRFToken($_POST['csrf_token'])) {
-        $error = 'Token de seguridad inválido';
-    } else {
-        $firstName = sanitizeInput($_POST['first_name']);
-        $lastName = sanitizeInput($_POST['last_name']);
-        $email = sanitizeInput($_POST['email']);
-        $password = $_POST['password'];
-        $confirmPassword = $_POST['confirm_password'];
-        $phone = sanitizeInput($_POST['phone']);
-        $address = sanitizeInput($_POST['address']);
-        
+    try {
+        $db = Database::getInstance();
+        $connection = $db->getConnection();
+
+        // Obtener datos del formulario
+        $nombre = trim($_POST['nombre'] ?? '');
+        $apellido = trim($_POST['apellido'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $telefono = trim($_POST['telefono'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $confirm_password = $_POST['confirm_password'] ?? '';
+        $empresa = trim($_POST['empresa'] ?? '');
+        $acepta_terminos = isset($_POST['acepta_terminos']);
+
         // Validaciones
-        if (empty($firstName) || empty($lastName) || empty($email) || empty($password)) {
-            $error = 'Todos los campos marcados con * son obligatorios';
-        } elseif (!validateEmail($email)) {
-            $error = 'Email inválido';
-        } elseif (strlen($password) < 8) {
-            $error = 'La contraseña debe tener al menos 8 caracteres';
-        } elseif ($password !== $confirmPassword) {
-            $error = 'Las contraseñas no coinciden';
+        if (empty($nombre) || empty($apellido) || empty($email) || empty($telefono) || empty($password)) {
+            $error_message = 'Todos los campos son obligatorios.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error_message = 'El email no es válido.';
+        } elseif (strlen($password) < 6) {
+            $error_message = 'La contraseña debe tener al menos 6 caracteres.';
+        } elseif ($password !== $confirm_password) {
+            $error_message = 'Las contraseñas no coinciden.';
+        } elseif (!$acepta_terminos) {
+            $error_message = 'Debes aceptar los términos y condiciones.';
         } else {
-            $result = UserManager::register($firstName, $lastName, $email, $password, $phone, $address);
+            // Verificar si el email ya existe
+            $stmt = $connection->prepare("SELECT id FROM usuarios WHERE email = ?");
+            $stmt->execute([$email]);
             
-            if ($result['success']) {
-                $success = '¡Cuenta creada exitosamente! Ahora puedes iniciar sesión.';
-                // Limpiar formulario
-                $_POST = [];
+            if ($stmt->fetch()) {
+                $error_message = 'Este email ya está registrado.';
             } else {
-                $error = $result['message'];
+                // Hash de la contraseña
+                $password_hash = password_hash($password, PASSWORD_DEFAULT);
+                
+                // Insertar nuevo usuario
+                $sql = "INSERT INTO usuarios (nombre, apellido, email, telefono, password_hash, role, activo, fecha_creacion) 
+                        VALUES (?, ?, ?, ?, ?, 'cliente', 1, NOW())";
+                
+                $stmt = $connection->prepare($sql);
+                $stmt->execute([$nombre, $apellido, $email, $telefono, $password_hash]);
+                
+                $success_message = '¡Cuenta creada exitosamente! Ya puedes iniciar sesión.';
+                
+                // Limpiar el formulario
+                $_POST = [];
             }
         }
+    } catch (PDOException $e) {
+        error_log("Error al crear cuenta: " . $e->getMessage());
+        $error_message = 'Error al crear la cuenta. Inténtalo de nuevo.';
     }
 }
-
-$pageTitle = 'Crear Cuenta';
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $pageTitle . ' - ' . SITE_NAME; ?></title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Crear Cuenta - Impresión 3D GDL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 2rem 0;
-            margin: 0;
-            font-family: 'Arial', sans-serif;
-        }
-        
-        .register-container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-        
-        .register-card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            padding: 3rem;
-        }
-        
-        .register-header {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-        
-        .register-icon {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            margin: 0 auto 1.5rem;
+            padding: 2rem 0;
         }
-        
-        .register-title {
+
+        .register-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .register-header h1 {
             font-size: 2rem;
-            color: #2c3e50;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-header p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
             margin-bottom: 0.5rem;
             font-weight: bold;
+            color: #333;
         }
-        
-        .register-subtitle {
-            color: #6c757d;
-            font-size: 1rem;
-        }
-        
-        .register-form {
-            display: grid;
-            gap: 1.5rem;
-        }
-        
-        .form-section {
-            padding: 1.5rem;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border-left: 4px solid #28a745;
-        }
-        
-        .form-section h3 {
-            margin: 0 0 1rem 0;
-            color: #2c3e50;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .form-section h3 i {
-            color: #28a745;
-        }
-        
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-        }
-        
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        
-        .form-group label {
-            font-weight: bold;
-            color: #495057;
-            font-size: 0.9rem;
-        }
-        
+
         .form-group input {
+            width: 100%;
             padding: 1rem;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
             font-size: 1rem;
-            transition: border-color 0.3s, box-shadow 0.3s;
-            background: white;
+            transition: border-color 0.3s ease;
         }
-        
+
         .form-group input:focus {
             outline: none;
-            border-color: #28a745;
-            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+            border-color: #ffd700;
         }
-        
-        .required {
-            color: #dc3545;
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
         }
-        
-        .form-help {
-            font-size: 0.8rem;
-            color: #6c757d;
-            margin-top: 0.25rem;
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
         }
-        
-        .register-btn {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.2rem;
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .checkbox-group a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            background: #ffd700;
+            color: #333;
             border: none;
-            padding: 1rem 2rem;
+            padding: 1.2rem;
             border-radius: 10px;
             font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s ease;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
         }
-        
-        .register-btn:hover {
+
+        .submit-btn:hover {
+            background: #ffed4e;
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);
         }
-        
+
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #333;
+        }
+
         .error-message {
             background: #f8d7da;
             color: #721c24;
             padding: 1rem;
-            border-radius: 8px;
-            border: 1px solid #f5c6cb;
+            border-radius: 10px;
             margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            border-left: 4px solid #dc3545;
         }
-        
+
         .success-message {
             background: #d4edda;
             color: #155724;
             padding: 1rem;
-            border-radius: 8px;
-            border: 1px solid #c3e6cb;
+            border-radius: 10px;
             margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            border-left: 4px solid #28a745;
         }
-        
-        .auth-links {
-            text-align: center;
-            margin-top: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        
-        .auth-links a {
-            color: #007bff;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            transition: color 0.3s;
-            padding: 0.75rem 1.5rem;
-            border: 2px solid #007bff;
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-        
-        .auth-links a:hover {
-            background: #007bff;
-            color: white;
-            text-decoration: none;
-        }
-        
-        @media (max-width: 600px) {
-            .register-card {
-                margin: 0 1rem;
-                padding: 2rem;
-            }
-            
-            .register-title {
-                font-size: 1.5rem;
-            }
-            
-            .register-icon {
-                width: 60px;
-                height: 60px;
-                font-size: 1.5rem;
-            }
-            
-            .form-grid {
+
+        @media (max-width: 768px) {
+            .form-row {
                 grid-template-columns: 1fr;
+            }
+            
+            .register-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 1rem;
             }
         }
     </style>
 </head>
 <body>
+    <a href="../index.php" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Volver al Inicio
+    </a>
+
     <div class="register-container">
-        <div class="register-card">
-            <div class="register-header">
-                <div class="register-icon">
-                    <i class="fas fa-user-plus"></i>
-                </div>
-                <h1 class="register-title">Crear Cuenta</h1>
-                <p class="register-subtitle">Únete a nuestra comunidad de compras</p>
+        <div class="register-header">
+            <h1><i class="fas fa-user-plus"></i> Crear Cuenta</h1>
+            <p>Únete a nuestra comunidad de clientes</p>
+        </div>
+
+        <?php if ($error_message): ?>
+            <div class="error-message">
+                <i class="fas fa-exclamation-triangle"></i>
+                <?php echo htmlspecialchars($error_message); ?>
             </div>
-            
-            <?php if ($error): ?>
-                <div class="error-message">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <?php echo $error; ?>
-                </div>
-            <?php endif; ?>
-            
-            <?php if ($success): ?>
-                <div class="success-message">
-                    <i class="fas fa-check-circle"></i>
-                    <?php echo $success; ?>
-                </div>
-            <?php endif; ?>
-            
-            <form method="POST" class="register-form">
-                <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
-                
-                <div class="form-section">
-                    <h3><i class="fas fa-user"></i> Información Personal</h3>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="first_name">Nombre <span class="required">*</span></label>
-                            <input type="text" id="first_name" name="first_name" required value="<?php echo isset($_POST['first_name']) ? htmlspecialchars($_POST['first_name']) : ''; ?>">
-                        </div>
-                        <div class="form-group">
-                            <label for="last_name">Apellido <span class="required">*</span></label>
-                            <input type="text" id="last_name" name="last_name" required value="<?php echo isset($_POST['last_name']) ? htmlspecialchars($_POST['last_name']) : ''; ?>">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-section">
-                    <h3><i class="fas fa-envelope"></i> Datos de Acceso</h3>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="email">Email <span class="required">*</span></label>
-                            <input type="email" id="email" name="email" required value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>">
-                            <div class="form-help">Usado para login y notificaciones</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Teléfono</label>
-                            <input type="tel" id="phone" name="phone" value="<?php echo isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : ''; ?>">
-                            <div class="form-head">Opcional, para mejor atención</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-section">
-                    <h3><i class="fas fa-lock"></i> Contraseña</h3>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="password">Contraseña <span class="required">*</span></label>
-                            <input type="password" id="password" name="password" required>
-                            <div class="form-help">Mínimo 8 caracteres</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="confirm_password">Confirmar Contraseña <span class="required">*</span></label>
-                            <input type="password" id="confirm_password" name="confirm_password" required>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-section">
-                    <h3><i class="fas fa-map-marker-alt"></i> Dirección</h3>
-                    <div class="form-group">
-                        <label for="address">Dirección</label>
-                        <input type="text" id="address" name="address" placeholder="Calle, número, colonia" value="<?php echo isset($_POST['address']) ? htmlspecialchars($_POST['address']) : ''; ?>">
-                        <div class="form-help">Opcional, para facilitar compras futuras</div>
-                    </div>
-                </div>
-                
-                <button type="submit" class="register-btn">
-                    <i class="fas fa-user-plus"></i>
-                    Crear Mi Cuenta
-                </button>
-            </form>
-            
-            <div class="auth-links">
-                <a href="login.php">
-                    <i class="fas fa-sign-in-alt"></i>
-                    Ya tengo una cuenta
-                </a>
-                <a href="../index.php">
-                    <i class="fas fa-home"></i>
-                    Volver al sitio principal
-                </a>
+        <?php endif; ?>
+
+        <?php if ($success_message): ?>
+            <div class="success-message">
+                <i class="fas fa-check-circle"></i>
+                <?php echo htmlspecialchars($success_message); ?>
             </div>
+        <?php endif; ?>
+
+        <form method="POST" action="">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" name="nombre" required 
+                           value="<?php echo htmlspecialchars($_POST['nombre'] ?? ''); ?>">
+                </div>
+                <div class="form-group">
+                    <label for="apellido">Apellido *</label>
+                    <input type="text" id="apellido" name="apellido" required 
+                           value="<?php echo htmlspecialchars($_POST['apellido'] ?? ''); ?>">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required 
+                       value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" required 
+                       value="<?php echo htmlspecialchars($_POST['telefono'] ?? ''); ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" name="empresa" 
+                       value="<?php echo htmlspecialchars($_POST['empresa'] ?? ''); ?>">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Contraseña *</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirmar Contraseña *</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="acepta_terminos" name="acepta_terminos" required>
+                <label for="acepta_terminos">
+                    Acepto los <a href="#" onclick="alert('Términos y condiciones:\n\n1. Los datos personales serán utilizados únicamente para el servicio de impresión 3D.\n2. Se respetará la privacidad de los diseños enviados.\n3. Los pagos son seguros y procesados de forma confidencial.\n4. Las entregas se coordinarán según disponibilidad.\n5. Se puede cancelar el servicio con 24 horas de anticipación.'); return false;">términos y condiciones</a> *
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-user-plus"></i> Crear Cuenta
+            </button>
+        </form>
+
+        <div class="login-link">
+            ¿Ya tienes cuenta? <a href="login.php">Iniciar Sesión</a>
         </div>
     </div>
+
+    <script>
+        // Validación de contraseñas en tiempo real
+        document.getElementById('confirm_password').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (password !== confirmPassword) {
+                this.setCustomValidity('Las contraseñas no coinciden');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            const confirmPassword = document.getElementById('confirm_password');
+            if (confirmPassword.value) {
+                confirmPassword.dispatchEvent(new Event('input'));
+            }
+        });
+    </script>
 </body>
 </html>

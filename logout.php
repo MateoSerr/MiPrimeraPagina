@@ -1,27 +1,8 @@
 <?php
-// Iniciar sesión si no está iniciada
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once 'config/session-manager.php';
 
-// Limpiar todas las variables de sesión
-$_SESSION = array();
-
-// Borrar todas las cookies de sesión
-if (ini_get("session.use_cookies")) {
-    $params = session_get_cookie_params();
-    setcookie(session_name(), '', time() - 42000,
-        $params["path"], $params["domain"],
-        $params["secure"], $params["httponly"]
-    );
-}
-
-// Destruir completamente la sesión
-session_destroy();
-
-// Limpiar cookies adicionales si existen
-setcookie('user_session', '', time() - 3600, '/');
-setcookie('admin_session', '', time() - 3600, '/');
+// Destruir sesión usando el nuevo sistema
+SessionManager::destroy();
 
 // Redirigir al login con parámetro de logout exitoso
 header('Location: auth/login.php?logout=success');

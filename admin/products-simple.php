@@ -19,7 +19,7 @@ if (!$isAdmin) {
 
 // Conectar a la base de datos
 try {
-    $pdo = new PDO('mysql:host=localhost;dbname=tienda', 'root', '');
+    $pdo = new PDO('mysql:host=66.225.201.137;dbname=qwsuvdzd_impresion3dGDL', 'qwsuvdzd_impresion3dGDL', 'G4dalaja02554*');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     // Obtener productos
@@ -281,4 +281,5 @@ try {
     </div>
 </body>
 </html>
+
 
